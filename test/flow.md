@@ -45,3 +45,44 @@ Following one request: the laser's Start Marking command
     - a sidebar button in index.html
 
     Warning: role checks in the frontend are for appearance only. The real enforcement is requireRole on every route.
+
+# Full work flow diagram
+
+```
+Select Model / Lot
+        |
+        v
+Setting / Test Production
+        |
+        v
+Complete Setting
+        |
+        v
+Set Production Goal
+        |
+        v
+Operator starts AUTO sequence
+        |
+        v
+Pallet / Door / Laser steps
+        |
+        v
+Start Marking completed?
+      / \
+    No   Yes
+    |     |
+  Stop    v
+      Read 2D Code
+            |
+            v
+      POST /api/production/log
+            |
+            v
+      Node validates request
+            |
+            v
+      INSERT production_log
+            |
+            v
+      Update displayed count
+```

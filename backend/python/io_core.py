@@ -376,38 +376,38 @@ class IOClient:
         log_fn(f"Change pallet complete. P1 operator={final['p1_operator']} P2 operator={final['p2_operator']}.")
         return final
 
-    def _run_case1(self, log_fn):
-        # Case 1: Pallet1 Machine -> Operator, Pallet2 Operator -> Machine.
-        # Pallet2's own cylinder does the down/up "clear path" motion
-        # that lets Pallet1 slide across.
-        log_fn("Step 4: Pallet 2 clearing down (DO03 ON).")
-        self.write_s1_coil("backward_command_pallet2", True)
-        ok = self.wait_for(lambda: self.read_s2_di("limit_pallet2_down"), True)
-        log_fn("Step 6: Stopping Pallet 2 clear move (DO03 OFF).")
-        self.write_s1_coil("backward_command_pallet2", False)
-        if not ok:
-            raise IOError_("Pallet 2 did not confirm clear-level position (DI03 Station2) within timeout.")
+    # def _run_case1(self, log_fn):
+    #     # Case 1: Pallet1 Machine -> Operator, Pallet2 Operator -> Machine.
+    #     # Pallet2's own cylinder does the down/up "clear path" motion
+    #     # that lets Pallet1 slide across.
+    #     log_fn("Step 4: Pallet 2 clearing down (DO03 ON).")
+    #     self.write_s1_coil("backward_command_pallet2", True)
+    #     ok = self.wait_for(lambda: self.read_s2_di("limit_pallet2_down"), True)
+    #     log_fn("Step 6: Stopping Pallet 2 clear move (DO03 OFF).")
+    #     self.write_s1_coil("backward_command_pallet2", False)
+    #     if not ok:
+    #         raise IOError_("Pallet 2 did not confirm clear-level position (DI03 Station2) within timeout.")
 
-        log_fn("Step 7: Pallet 1 moving to Operator Room (DO01 ON).")
-        self.write_s1_coil("forward_command_pallet1", True)
-        ok = self.wait_for(lambda: self.read_s1_di("forward_comp_pallet1"), True)
-        log_fn("Step 9: Stopping Pallet 1 (DO01 OFF).")
-        self.write_s1_coil("forward_command_pallet1", False)
-        if not ok:
-            raise IOError_("Pallet 1 did not confirm Operator Room position (DI01) within timeout.")
+    #     log_fn("Step 7: Pallet 1 moving to Operator Room (DO01 ON).")
+    #     self.write_s1_coil("forward_command_pallet1", True)
+    #     ok = self.wait_for(lambda: self.read_s1_di("forward_comp_pallet1"), True)
+    #     log_fn("Step 9: Stopping Pallet 1 (DO01 OFF).")
+    #     self.write_s1_coil("forward_command_pallet1", False)
+    #     if not ok:
+    #         raise IOError_("Pallet 1 did not confirm Operator Room position (DI01) within timeout.")
 
-        log_fn("Step 10: Pallet 2 moving up into Machine Room (DO03 ON).")
-        self.write_s1_coil("backward_command_pallet2", True)
-        ok = self.wait_for(lambda: self.read_s1_di("backward_comp_pallet2"), True)
-        log_fn("Step 12: Stopping Pallet 2 (DO03 OFF).")
-        self.write_s1_coil("backward_command_pallet2", False)
-        if not ok:
-            raise IOError_("Pallet 2 did not confirm Machine Room position (DI03 Station1) within timeout.")
+    #     log_fn("Step 10: Pallet 2 moving up into Machine Room (DO03 ON).")
+    #     self.write_s1_coil("backward_command_pallet2", True)
+    #     ok = self.wait_for(lambda: self.read_s1_di("backward_comp_pallet2"), True)
+    #     log_fn("Step 12: Stopping Pallet 2 (DO03 OFF).")
+    #     self.write_s1_coil("backward_command_pallet2", False)
+    #     if not ok:
+    #         raise IOError_("Pallet 2 did not confirm Machine Room position (DI03 Station1) within timeout.")
 
-        log_fn("Step 13: Recheck final position...")
-        if not (self.read_s1_di("forward_comp_pallet1") and self.read_s1_di("backward_comp_pallet2")):
-            raise IOError_("Final position check failed: expected P1 in Operator Room, P2 in Machine Room.")
-        log_fn("Step 13: OK — P1 Operator Room, P2 Machine Room.")
+    #     log_fn("Step 13: Recheck final position...")
+    #     if not (self.read_s1_di("forward_comp_pallet1") and self.read_s1_di("backward_comp_pallet2")):
+    #         raise IOError_("Final position check failed: expected P1 in Operator Room, P2 in Machine Room.")
+    #     log_fn("Step 13: OK — P1 Operator Room, P2 Machine Room.")
     def _run_case1(self, log_fn):
         # Case 1: Pallet1 Machine -> Operator, Pallet2 Operator -> Machine.
         log_fn("Step 4: Pallet 2 clearing down (DO03 ON).")
