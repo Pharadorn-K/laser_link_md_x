@@ -1,4 +1,5 @@
 {
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/python/.venv/Scripts/python.exe",
   "files.exclude": {
     "**/node_modules": true,
     "**/__pycache__": true,

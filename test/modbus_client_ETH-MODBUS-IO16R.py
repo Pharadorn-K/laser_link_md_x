@@ -150,8 +150,8 @@ class ModbusClientApp:
         conn = ttk.LabelFrame(self.root, text=" 🔌 Connection ", padding=10)
         conn.pack(fill=tk.X, padx=10, pady=5)
 
-        fields = [("IP:", "192.168.1.12", 15), ("Port:", "502", 6), ("Unit ID:", "1", 5)]
-        self.ip_var   = tk.StringVar(value="192.168.1.12")
+        fields = [("IP:", "169.254.88.1", 15), ("Port:", "502", 6), ("Unit ID:", "1", 5)]
+        self.ip_var   = tk.StringVar(value="169.254.88.1")
         self.port_var = tk.StringVar(value="502")
         self.uid_var  = tk.StringVar(value="1")
         vars_list = [self.ip_var, self.port_var, self.uid_var]
