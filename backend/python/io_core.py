@@ -53,8 +53,8 @@ from pymodbus.client import ModbusTcpClient
 # (two processes) — Port=5020 for Station 1, Port=5021 for Station 2.
 # ----------------------------------------------------------------------
 STATIONS = {
-    1: {"ip": "127.0.0.1", "port": 5020, "unit_id": 1},
-    2: {"ip": "127.0.0.1", "port": 5021, "unit_id": 1},
+    1: {"ip": "169.254.88.1", "port": 502, "unit_id": 1},
+    2: {"ip": "169.254.88.2", "port": 502, "unit_id": 1},
 }
 
 # ---- Station 1 discrete inputs (X0.0 .. X1.7 -> addr 0..15) ----
